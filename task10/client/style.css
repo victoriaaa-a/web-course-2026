@@ -1,0 +1,145 @@
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #fff0f5;
+  color: #4a3b40;
+  transition: background 0.3s, color 0.3s;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+h1 {
+  margin: 0;
+  color: #d15b8f;
+  text-shadow: 1px 1px 2px rgba(209, 91, 143, 0.2);
+}
+
+section {
+  background: #ffffff;
+  margin-bottom: 20px;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(209, 91, 143, 0.08);
+  border: 1px solid #ffe4e1;
+}
+
+h2 {
+  margin-top: 0;
+  font-size: 1.2em;
+  color: #8a5a6e;
+}
+
+input, select, button {
+  margin: 5px 5px 5px 0;
+  padding: 8px 12px;
+  border: 1px solid #f8c8d8;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #4a3b40;
+  background-color: #fffafb;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: #e08cb0;
+  box-shadow: 0 0 0 3px rgba(224, 140, 176, 0.2);
+}
+
+button {
+  background-color: #e08cb0;
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  font-weight: 600;
+}
+
+button:hover {
+  background-color: #d15b8f;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+.transaction {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 15px;
+  margin: 8px 0;
+  border-radius: 8px;
+  color: white;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.income { 
+  background-color: #78c28d; 
+}
+
+.expense { 
+  background-color: #e87a7a; 
+}
+
+.transaction button {
+  background: rgba(255,255,255,0.25);
+  padding: 5px 10px;
+  margin-left: 5px;
+  border-radius: 4px;
+  font-weight: normal;
+}
+
+.transaction button:hover {
+  background: rgba(255,255,255,0.45);
+}
+
+.summary p {
+  font-size: 1.1em;
+  margin: 8px 0;
+  color: #5c4a52;
+}
+
+.summary span {
+  font-weight: bold;
+  color: #d15b8f;
+}
+
+.dark-theme {
+  background-color: #2a2225;
+  color: #e0d0d6;
+}
+
+.dark-theme section {
+  background-color: #3a2e33;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  border-color: #4a3b40;
+}
+
+.dark-theme h1 {
+  color: #e08cb0;
+}
+
+.dark-theme h2 {
+  color: #b08a9a;
+}
+
+.dark-theme input, .dark-theme select {
+  background-color: #4a3b40;
+  color: #f0e0e6;
+  border-color: #6b535c;
+}
+
+.dark-theme .summary p {
+  color: #b08a9a;
+}
+
+.dark-theme .summary span {
+  color: #e08cb0;
+}

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Zen-Money</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Zen-Money</h1>
+    <button id="theme-toggle">Сменить тему</button>
+  </header>
+
+  <main>
+    <section class="filters">
+      <h2>Фильтры</h2>
+      <select id="filter-type">
+        <option value="">Все типы</option>
+        <option value="income">Доходы</option>
+        <option value="expense">Расходы</option>
+      </select>
+      <select id="filter-category">
+        <option value="">Все категории</option>
+      </select>
+      <input type="date" id="filter-from">
+      <input type="date" id="filter-to">
+      <button id="apply-filters">Применить</button>
+    </section>
+
+    <section class="add-transaction">
+      <h2>Добавить операцию</h2>
+      <form id="transaction-form">
+        <input type="number" id="amount" placeholder="Сумма" step="0.01" required>
+        <select id="category" required>
+          <option value="">Выберите категорию</option>
+        </select>
+        <input type="date" id="date" required>
+        <input type="text" id="comment" placeholder="Комментарий">
+        <button type="submit">Добавить</button>
+      </form>
+      <button id="add-category-btn">Создать категорию</button>
+    </section>
+
+    <section class="summary">
+      <h2>Сводка</h2>
+      <p>Доходы: <span id="total-income">0</span> BYN</p>
+      <p>Расходы: <span id="total-expense">0</span> BYN</p>
+      <p>Баланс: <span id="balance">0</span> BYN</p>
+    </section>
+
+    <section class="transactions-list">
+      <h2>Операции</h2>
+      <div id="transactions-container"></div>
+    </section>
+  </main>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
