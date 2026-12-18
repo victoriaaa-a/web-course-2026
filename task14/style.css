@@ -1,0 +1,302 @@
+:root {
+    --color-dark: #eaf4fb;          /* нежно-голубой фон окна вместо тёмного */
+    --color-primary: #7fb8d9;       /* мягкий голубой акцент */
+    --color-white: #ffffff;
+    --color-text-muted: #8aa9bd;    /* приглушённый голубовато-серый */
+    --color-win: #9ec9e2;           /* нежно-голубой «победный» */
+
+    /* Цвета сообщений */
+    --color-error: #d9534f;
+    --color-error-bg: rgba(217, 83, 79, 0.12);
+    --color-error-border: rgba(217, 83, 79, 0.3);
+
+    --color-success: #3c9d7a;
+    --color-success-bg: rgba(60, 157, 122, 0.12);
+    --color-success-border: rgba(60, 157, 122, 0.3);
+
+    --color-info-bg: rgba(127, 184, 217, 0.15);
+    --color-info-border: rgba(127, 184, 217, 0.35);
+
+    /* Прозрачные фоны */
+    --color-input-bg: rgba(255, 255, 255, 0.55);
+    --color-history-bg: rgba(255, 255, 255, 0.45);
+    --color-overlay: rgba(214, 234, 248, 0.55);   /* светло-голубая дымка поверх фото */
+
+    /* Тени */
+    --shadow-box: 0 15px 45px rgba(127, 184, 217, 0.35);
+    --shadow-focus: 0 0 0 4px rgba(127, 184, 217, 0.25);
+    --shadow-win: 0 0 0 4px rgba(158, 201, 226, 0.35);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--color-white);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+
+    background-image: url('flw.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-overlay);
+    z-index: -1;
+}
+
+/* === ОКНО ИГРЫ === */
+.game-container {
+    background-color: var(--color-dark);
+    border-radius: 16px;
+    box-shadow: var(--shadow-box);
+    padding: 40px;
+    width: 100%;
+    max-width: 750px;
+}
+
+h1 {
+    text-align: center;
+    color: #2c3e50;                 /* тёмно-синий текст на светлом фоне */
+    margin-bottom: 30px;
+    font-size: 34px;
+    letter-spacing: 1.5px;
+    text-shadow: 0 3px 6px rgba(127, 184, 217, 0.25);
+}
+
+/* === БЛОК УПРАВЛЕНИЯ === */
+.controls {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    justify-content: flex-start;
+}
+
+input {
+    width: 100%;
+    max-width: 320px;
+    flex: none;
+    padding: 16px 22px;
+    font-size: 24px;
+    border: 2px solid var(--color-primary);
+    border-radius: 10px;
+    outline: none;
+    background-color: var(--color-input-bg);
+    color: #2c3e50;
+    transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+    font-weight: 600;
+    text-align: center;
+    letter-spacing: 6px;
+}
+
+input::placeholder {
+    color: var(--color-text-muted);
+    letter-spacing: normal;
+    font-weight: normal;
+    font-size: 18px;
+}
+
+input:focus {
+    border-color: var(--color-primary);
+    background-color: rgba(255, 255, 255, 0.8);
+    box-shadow: var(--shadow-focus);
+}
+
+/* Поле ввода в состоянии победы (заблокировано) */
+input:disabled {
+    background-color: rgba(158, 201, 226, 0.35);
+    border-color: var(--color-win);
+    color: #2c3e50;
+    cursor: not-allowed;
+    box-shadow: var(--shadow-win);
+}
+
+button {
+    padding: 16px 28px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+#check-btn {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+#check-btn:hover:not(:disabled) {
+    background-color: #a8d0e6;
+    color: #2c3e50;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(127, 184, 217, 0.4);
+}
+
+/* Кнопка "Проверить" в состоянии победы (заблокирована) */
+#check-btn:disabled {
+    background-color: var(--color-win);
+    color: #2c3e50;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: 0 6px 12px rgba(158, 201, 226, 0.45);
+}
+
+#new-game-btn {
+    background-color: transparent;
+    color: #2c3e50;
+    border: 2px solid var(--color-primary);
+}
+
+#new-game-btn:hover {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(127, 184, 217, 0.4);
+}
+
+/* === СООБЩЕНИЯ === */
+.message {
+    min-height: 30px;
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: bold;
+    font-size: 18px;
+    padding: 12px;
+    border-radius: 8px;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.message.error {
+    color: var(--color-error);
+    background-color: var(--color-error-bg);
+    border: 1px solid var(--color-error-border);
+}
+
+.message.success {
+    color: var(--color-success);
+    background-color: var(--color-success-bg);
+    border: 1px solid var(--color-success-border);
+}
+
+.message.info {
+    color: #3d7ea6;
+    background-color: var(--color-info-bg);
+    border: 1px solid var(--color-info-border);
+}
+
+/* === СЧЁТЧИК ПОПЫТОК === */
+.stats {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 20px;
+    color: #2c3e50;
+    font-weight: bold;
+    background-color: var(--color-white);
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(127, 184, 217, 0.2);
+}
+
+
+.history-container {
+    border-top: 2px solid var(--color-info-border);
+    padding-top: 20px;
+}
+
+.history-container h3 {
+    font-size: 20px;
+    color: #3d7ea6;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+#history-list {
+    list-style-type: none;
+    max-height: 250px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+#history-list li {
+    padding: 14px 20px;
+    background-color: var(--color-history-bg);
+    border-radius: 8px;
+    margin-bottom: 10px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 5px solid var(--color-primary);
+    color: #2c3e50;
+    transition: background-color 0.2s ease;
+}
+
+#history-list li:hover {
+    background-color: rgba(255, 255, 255, 0.7);
+}
+
+
+#history-list li .win-result {
+    color: #5a9cc0;
+    font-weight: bold;
+}
+
+
+#history-list::-webkit-scrollbar {
+    width: 10px;
+}
+
+#history-list::-webkit-scrollbar-track {
+    background: rgba(127, 184, 217, 0.15);
+    border-radius: 5px;
+}
+
+#history-list::-webkit-scrollbar-thumb {
+    background: var(--color-primary);
+    border-radius: 5px;
+}
+
+#history-list::-webkit-scrollbar-thumb:hover {
+    background: #a8d0e6;
+}
+
+/* === АДАПТИВНОСТЬ === */
+@media (max-width: 768px) {
+    .game-container {
+        padding: 25px 15px;
+    }
+    h1 {
+        font-size: 26px;
+    }
+    .controls {
+        flex-direction: column;
+    }
+    input, button {
+        width: 100%;
+        max-width: 100%;
+        font-size: 18px;
+    }
+    #history-list li {
+        font-size: 15px;
+        padding: 10px 12px;
+    }
+}
