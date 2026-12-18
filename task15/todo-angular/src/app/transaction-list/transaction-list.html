@@ -1,0 +1,29 @@
+<section class="add-transaction">
+  <h2>Добавить операцию</h2>
+  <div class="add-form">
+    <input type="number" [(ngModel)]="newAmount" placeholder="Сумма">
+    <input type="text" [(ngModel)]="newCategory" placeholder="Категория">
+    <select [(ngModel)]="newType">
+      <option value="expense">Расход</option>
+      <option value="income">Доход</option>
+    </select>
+    <input type="text" [(ngModel)]="newComment" placeholder="Комментарий">
+    <button (click)="add()">Добавить</button>
+  </div>
+</section>
+
+<section class="summary">
+  <h2>Сводка</h2>
+  <p>Доходы: <span>{{ getIncome() }}</span> BYN</p>
+  <p>Расходы: <span>{{ getExpense() }}</span> BYN</p>
+  <p>Баланс: <span>{{ getBalance() }}</span> BYN</p>
+</section>
+
+<section class="transactions-list">
+  <h2>Операции</h2>
+  <p *ngIf="transactions.length === 0">Список пуст</p>
+  <div *ngFor="let t of transactions" class="transaction" [class.income]="t.type === 'income'" [class.expense]="t.type === 'expense'">
+    <span>{{ t.category }} — {{ t.amount }} BYN ({{ t.date }})</span>
+    <button (click)="delete(t.id)">✖</button>
+  </div>
+</section>
